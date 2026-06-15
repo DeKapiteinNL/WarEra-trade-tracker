@@ -39,9 +39,85 @@ class _Row:
         return len(self._vals)
 
 
-class _TursoCursor:
-    """Minimale sqlite3-cursor bovenop libsql-client (positionele ? params)."""
+class _ExecuteResult:
+    def __init__(self, columns, rows, rows_affected, last_insert_rowid):
+        self.columns = columns
+        self.rows = rows
+        self.rows_affected = rows_affected
+        self.last_insert_rowid = last_insert_rowid
 
+
+class _TursoHttpClient:
+    """Turso HTTP API v2 client via httpx — vervangt libsql_client WebSocket."""
+
+    def __init__(self, url: str, token: str):
+        self._base_url = url.replace("libsql://", "https://")
+        self._headers = {
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+        }
+
+    @staticmethod
+    def _encode(v):
+        if v is None:
+            return {"type": "null"}
+        if isinstance(v, bool):
+            return {"type": "integer", "value": str(int(v))}
+        if isinstance(v, int):
+            return {"type": "integer", "value": str(v)}
+        if isinstance(v, float):
+            return {"type": "float", "value": v}
+        return {"type": "text", "value": str(v)}
+
+    @staticmethod
+    def _decode(v):
+        if v is None or v["type"] == "null":
+            return None
+        t, val = v["type"], v.get("value")
+        if t == "integer":
+            return int(val)
+        if t == "float":
+            return float(val)
+        return val
+
+    def _pipeline(self, requests):
+        import httpx
+        resp = httpx.post(
+            f"{self._base_url}/v2/pipeline",
+            headers=self._headers,
+            json={"requests": requests},
+            timeout=30.0,
+        )
+        resp.raise_for_status()
+        return resp.json()["results"]
+
+    def execute(self, sql, params=None):
+        args = [self._encode(p) for p in (params or [])]
+        results = self._pipeline([
+            {"type": "execute", "stmt": {"sql": sql, "args": args}},
+            {"type": "close"},
+        ])
+        r = results[0]
+        if r["type"] == "error":
+            raise Exception(r["error"]["message"])
+        result = r["response"]["result"]
+        cols = tuple(c["name"] for c in result["cols"])
+        rows = [tuple(self._decode(v) for v in row) for row in result["rows"]]
+        return _ExecuteResult(cols, rows, result["affected_row_count"], result.get("last_insert_rowid"))
+
+    def batch(self, stmts):
+        requests = [
+            {"type": "execute", "stmt": {"sql": sql, "args": [self._encode(p) for p in params]}}
+            for sql, params in stmts
+        ]
+        requests.append({"type": "close"})
+        self._pipeline(requests)
+
+    def close(self):
+        pass
+
+
+class _TursoCursor:
     def __init__(self, client):
         self._client = client
         self._rows: list = []
@@ -84,11 +160,6 @@ class _TursoCursor:
 
 
 class _TursoConnection:
-    """
-    sqlite3.Connection-achtige wrapper. libsql-client commit per statement
-    automatisch, dus commit() is hier een no-op. Voldoende voor deze 1-gebruiker-app.
-    """
-
     def __init__(self, client):
         self._client = client
 
@@ -112,8 +183,7 @@ class _TursoConnection:
 
 def get_connection():
     if USE_TURSO:
-        import libsql_client
-        client = libsql_client.create_client_sync(url=TURSO_URL, auth_token=TURSO_TOKEN)
+        client = _TursoHttpClient(url=TURSO_URL, token=TURSO_TOKEN)
         return _TursoConnection(client)
     conn = sqlite3.connect(DATABASE_PATH)
     conn.row_factory = sqlite3.Row
