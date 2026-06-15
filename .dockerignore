@@ -1,0 +1,17 @@
+# Niet meebouwen in de image
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.git/
+.gitignore
+.claude/
+.vscode/
+sample_data/
+tests/
+*.db
+!backend/seed/warera_seed.db
+.env
+*.md
+Dockerfile
+.dockerignore

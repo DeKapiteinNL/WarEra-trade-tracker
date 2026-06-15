@@ -1,0 +1,259 @@
+{
+  "result": {
+    "data": {
+      "items": [
+        {
+          "_id": "6a2977481ff26a904e92652c",
+          "money": 52.99,
+          "itemCode": "sniper",
+          "quantity": 1,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "69ac51bae9991777904512c6",
+          "transactionType": "itemMarket",
+          "item": {
+            "_id": "6a2977481ff26a904e926525",
+            "code": "sniper",
+            "skills": {
+              "attack": 126,
+              "criticalChance": 18
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-03T12:27:35.216Z"
+          },
+          "offerCreatedAt": "2026-06-08T13:18:53.440Z",
+          "createdAt": "2026-06-10T14:40:08.526Z",
+          "updatedAt": "2026-06-10T14:40:08.526Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a294a967c1b54a3b955dcb3",
+          "money": 52.99,
+          "itemCode": "sniper",
+          "quantity": 1,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "69ac7f1c1f0663a58dd97211",
+          "transactionType": "itemMarket",
+          "item": {
+            "_id": "6a294a967c1b54a3b955dcac",
+            "code": "sniper",
+            "skills": {
+              "attack": 126,
+              "criticalChance": 18
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-03T12:27:52.089Z"
+          },
+          "offerCreatedAt": "2026-06-08T13:18:45.558Z",
+          "createdAt": "2026-06-10T11:29:26.024Z",
+          "updatedAt": "2026-06-10T11:29:26.024Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a291c776001e02f6f89037b",
+          "money": 56.769,
+          "itemCode": "boots4",
+          "quantity": 1,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "698acc38c0b91cffeda09083",
+          "transactionType": "itemMarket",
+          "item": {
+            "_id": "6a291c776001e02f6f890374",
+            "type": "equipment",
+            "code": "boots4",
+            "skills": {
+              "dodge": 21
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-10T06:50:53.436Z"
+          },
+          "offerCreatedAt": "2026-06-10T07:04:56.649Z",
+          "createdAt": "2026-06-10T08:12:39.100Z",
+          "updatedAt": "2026-06-10T08:12:39.100Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a291c728dfb8ddb7c849751",
+          "money": 35.999,
+          "itemCode": "pants4",
+          "quantity": 1,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "698acc38c0b91cffeda09083",
+          "transactionType": "itemMarket",
+          "item": {
+            "_id": "6a291c728dfb8ddb7c84974a",
+            "type": "equipment",
+            "code": "pants4",
+            "skills": {
+              "armor": 21
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-10T06:50:49.626Z"
+          },
+          "offerCreatedAt": "2026-06-10T07:05:36.278Z",
+          "createdAt": "2026-06-10T08:12:34.654Z",
+          "updatedAt": "2026-06-10T08:12:34.654Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a29178f0ac9bbfe8aadc72f",
+          "money": 48.399,
+          "itemCode": "chest4",
+          "quantity": 1,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "69093d5252a1251631ed1a1f",
+          "transactionType": "itemMarket",
+          "item": {
+            "_id": "6a29178f0ac9bbfe8aadc728",
+            "type": "equipment",
+            "code": "chest4",
+            "skills": {
+              "armor": 29
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-10T06:51:01.662Z"
+          },
+          "offerCreatedAt": "2026-06-10T07:06:44.889Z",
+          "createdAt": "2026-06-10T07:51:43.423Z",
+          "updatedAt": "2026-06-10T07:51:43.423Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a29178dcebf830f3fbbfbc9",
+          "money": 48.399,
+          "itemCode": "chest4",
+          "quantity": 1,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "69093d5252a1251631ed1a1f",
+          "transactionType": "itemMarket",
+          "item": {
+            "_id": "6a29178dcebf830f3fbbfbc2",
+            "type": "equipment",
+            "code": "chest4",
+            "skills": {
+              "armor": 29
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-10T06:50:52.279Z"
+          },
+          "offerCreatedAt": "2026-06-10T07:02:51.108Z",
+          "createdAt": "2026-06-10T07:51:41.718Z",
+          "updatedAt": "2026-06-10T07:51:41.718Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a29177ccebf830f3fbbe775",
+          "money": 64.649,
+          "itemCode": "helmet4",
+          "quantity": 1,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "69093d5252a1251631ed1a1f",
+          "transactionType": "itemMarket",
+          "item": {
+            "_id": "6a29177ccebf830f3fbbe76e",
+            "type": "equipment",
+            "code": "helmet4",
+            "skills": {
+              "criticalDamages": 89
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-10T06:51:00.426Z"
+          },
+          "offerCreatedAt": "2026-06-10T07:07:10.992Z",
+          "createdAt": "2026-06-10T07:51:24.578Z",
+          "updatedAt": "2026-06-10T07:51:24.578Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a2911661b7622dffbd542fd",
+          "money": 44.44,
+          "itemCode": "sniper",
+          "quantity": 1,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "69a822c9c1a99b8fc588a180",
+          "transactionType": "itemMarket",
+          "item": {
+            "_id": "6a2911661b7622dffbd542f6",
+            "code": "sniper",
+            "skills": {
+              "attack": 101,
+              "criticalChance": 20
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-10T06:50:25.312Z"
+          },
+          "offerCreatedAt": "2026-06-10T07:07:56.521Z",
+          "createdAt": "2026-06-10T07:25:26.220Z",
+          "updatedAt": "2026-06-10T07:25:26.220Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a291008aafb4f381fa50b9e",
+          "money": 45.749,
+          "itemCode": "pants4",
+          "quantity": 1,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "69b01bfc6b5d6c8ef86c2b79",
+          "transactionType": "itemMarket",
+          "item": {
+            "_id": "6a291008aafb4f381fa50b97",
+            "type": "equipment",
+            "code": "pants4",
+            "skills": {
+              "armor": 26
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-10T06:51:02.550Z"
+          },
+          "offerCreatedAt": "2026-06-10T07:06:03.209Z",
+          "createdAt": "2026-06-10T07:19:36.764Z",
+          "updatedAt": "2026-06-10T07:19:36.764Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a290fffaafb4f381fa4f91f",
+          "money": 48.499,
+          "itemCode": "pants4",
+          "quantity": 1,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "69617eb2a76096bc997caf32",
+          "transactionType": "itemMarket",
+          "item": {
+            "_id": "6a290fffaafb4f381fa4f918",
+            "type": "equipment",
+            "code": "pants4",
+            "skills": {
+              "armor": 29
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-10T06:50:59.256Z"
+          },
+          "offerCreatedAt": "2026-06-10T07:06:20.624Z",
+          "createdAt": "2026-06-10T07:19:27.693Z",
+          "updatedAt": "2026-06-10T07:19:27.693Z",
+          "__v": 0
+        }
+      ],
+      "nextCursor": "Wed Jun 10 2026 07:19:27 GMT+0000 (Coordinated Universal Time)|6a290fffaafb4f381fa4f91f"
+    }
+  }
+}

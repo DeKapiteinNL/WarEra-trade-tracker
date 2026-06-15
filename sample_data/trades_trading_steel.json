@@ -1,0 +1,140 @@
+{
+  "result": {
+    "data": {
+      "items": [
+        {
+          "_id": "6a2bb3f2ab85c1f6930dcddb",
+          "money": 334.88,
+          "itemCode": "steel",
+          "quantity": 208,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "697710c9bb31638073c2dced",
+          "transactionType": "trading",
+          "offerCreatedAt": "2026-06-11T16:40:47.951Z",
+          "createdAt": "2026-06-12T07:23:30.822Z",
+          "updatedAt": "2026-06-12T07:23:30.822Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a2b80be1c07c8d629b0f059",
+          "money": 148.12,
+          "itemCode": "steel",
+          "quantity": 92,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "69b74f8380a8729c4d9e93bb",
+          "transactionType": "trading",
+          "offerCreatedAt": "2026-06-11T16:40:47.951Z",
+          "createdAt": "2026-06-12T03:45:02.562Z",
+          "updatedAt": "2026-06-12T03:45:02.562Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a2b2f1b2fac2aa3ea2f7585",
+          "money": 241.05,
+          "itemCode": "steel",
+          "quantity": 150,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "699c4c927584be10933b3901",
+          "transactionType": "trading",
+          "offerCreatedAt": "2026-06-11T21:54:44.119Z",
+          "createdAt": "2026-06-11T21:56:43.441Z",
+          "updatedAt": "2026-06-11T21:56:43.441Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a2ae6a85ad03a296cc93b02",
+          "money": 43.416000000000004,
+          "itemCode": "steel",
+          "quantity": 27,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6a075a41d725935b76bb5a7f",
+          "transactionType": "trading",
+          "offerCreatedAt": "2026-06-11T16:40:55.636Z",
+          "createdAt": "2026-06-11T16:47:36.392Z",
+          "updatedAt": "2026-06-11T16:47:36.392Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a2ae5b5c10d5ba1ebc35a7a",
+          "money": 96.48,
+          "itemCode": "steel",
+          "quantity": 60,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6932f492825cc3b015233afb",
+          "transactionType": "trading",
+          "offerCreatedAt": "2026-06-11T16:40:55.636Z",
+          "createdAt": "2026-06-11T16:43:33.783Z",
+          "updatedAt": "2026-06-11T16:43:33.783Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a2ae58a30898e73f5ab700f",
+          "money": 20.904,
+          "itemCode": "steel",
+          "quantity": 13,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "69fc9fc20d48adeff6bf2aa5",
+          "transactionType": "trading",
+          "offerCreatedAt": "2026-06-11T16:40:55.636Z",
+          "createdAt": "2026-06-11T16:42:50.443Z",
+          "updatedAt": "2026-06-11T16:42:50.443Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a2984b6bbf415f98364b52d",
+          "money": 103.232,
+          "itemCode": "steel",
+          "quantity": 64,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6976f766eb46e235a2faf915",
+          "buyerMuId": "69f0df650f53adbd3c979153",
+          "transactionType": "trading",
+          "offerCreatedAt": "2026-06-10T15:30:01.532Z",
+          "createdAt": "2026-06-10T15:37:26.331Z",
+          "updatedAt": "2026-06-10T15:37:26.331Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a29848abbf415f983645662",
+          "money": 19.356,
+          "itemCode": "steel",
+          "quantity": 12,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "69999a15d87267cb1df9f771",
+          "transactionType": "trading",
+          "offerCreatedAt": "2026-06-10T15:30:01.532Z",
+          "createdAt": "2026-06-10T15:36:42.595Z",
+          "updatedAt": "2026-06-10T15:36:42.595Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a2984156bc59868487a4469",
+          "money": 64.52,
+          "itemCode": "steel",
+          "quantity": 40,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "698a2b77161b41bc5850ffda",
+          "transactionType": "trading",
+          "offerCreatedAt": "2026-06-10T15:30:01.532Z",
+          "createdAt": "2026-06-10T15:34:45.475Z",
+          "updatedAt": "2026-06-10T15:34:45.475Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a2983555508ba4378d7ebf3",
+          "money": 38.712,
+          "itemCode": "steel",
+          "quantity": 24,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "683ff35e506a8fedb7ed04fe",
+          "transactionType": "trading",
+          "offerCreatedAt": "2026-06-10T15:30:01.532Z",
+          "createdAt": "2026-06-10T15:31:33.523Z",
+          "updatedAt": "2026-06-10T15:31:33.523Z",
+          "__v": 0
+        }
+      ],
+      "nextCursor": "Wed Jun 10 2026 15:31:33 GMT+0000 (Coordinated Universal Time)|6a2983555508ba4378d7ebf3"
+    }
+  }
+}

@@ -1,0 +1,2309 @@
+{
+  "result": {
+    "data": {
+      "items": [
+        {
+          "_id": "6a290956b6f367910b0470ec",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a290956b6f367910b0470e5",
+            "type": "equipment",
+            "code": "pants4",
+            "skills": {
+              "armor": 26
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-10T06:51:02.550Z"
+          },
+          "createdAt": "2026-06-10T06:51:02.555Z",
+          "updatedAt": "2026-06-10T06:51:02.555Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a290955abca24de377d2e78",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a290955abca24de377d2e71",
+            "type": "equipment",
+            "code": "chest4",
+            "skills": {
+              "armor": 29
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-10T06:51:01.662Z"
+          },
+          "createdAt": "2026-06-10T06:51:01.666Z",
+          "updatedAt": "2026-06-10T06:51:01.666Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a290954127031914e8098da",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a290954127031914e8098d3",
+            "type": "equipment",
+            "code": "helmet4",
+            "skills": {
+              "criticalDamages": 89
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-10T06:51:00.426Z"
+          },
+          "createdAt": "2026-06-10T06:51:00.430Z",
+          "updatedAt": "2026-06-10T06:51:00.430Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a290953c7637906a737b4ac",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a290953c7637906a737b4a5",
+            "type": "equipment",
+            "code": "pants4",
+            "skills": {
+              "armor": 29
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-10T06:50:59.256Z"
+          },
+          "createdAt": "2026-06-10T06:50:59.260Z",
+          "updatedAt": "2026-06-10T06:50:59.260Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a290952b6f367910b045d4e",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a290952b6f367910b045d47",
+            "type": "equipment",
+            "code": "gloves4",
+            "skills": {
+              "precision": 22
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-10T06:50:58.067Z"
+          },
+          "createdAt": "2026-06-10T06:50:58.072Z",
+          "updatedAt": "2026-06-10T06:50:58.072Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a2909511ebd72619c570f11",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a2909511ebd72619c570f0a",
+            "type": "equipment",
+            "code": "boots4",
+            "skills": {
+              "dodge": 21
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-10T06:50:57.172Z"
+          },
+          "createdAt": "2026-06-10T06:50:57.176Z",
+          "updatedAt": "2026-06-10T06:50:57.176Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a29094f127031914e8092ff",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a29094f127031914e8092f8",
+            "type": "equipment",
+            "code": "chest4",
+            "skills": {
+              "armor": 24
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-10T06:50:55.885Z"
+          },
+          "createdAt": "2026-06-10T06:50:55.890Z",
+          "updatedAt": "2026-06-10T06:50:55.890Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a29094e1ebd72619c570d4d",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a29094e1ebd72619c570d46",
+            "type": "equipment",
+            "code": "boots4",
+            "skills": {
+              "dodge": 22
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-10T06:50:54.621Z"
+          },
+          "createdAt": "2026-06-10T06:50:54.625Z",
+          "updatedAt": "2026-06-10T06:50:54.625Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a29094d1ebd72619c56ffae",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a29094d1ebd72619c56ffa2",
+            "type": "equipment",
+            "code": "boots4",
+            "skills": {
+              "dodge": 21
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-10T06:50:53.436Z"
+          },
+          "createdAt": "2026-06-10T06:50:53.440Z",
+          "updatedAt": "2026-06-10T06:50:53.440Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a29094c8c730e0e15cff25f",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a29094c8c730e0e15cff258",
+            "type": "equipment",
+            "code": "chest4",
+            "skills": {
+              "armor": 29
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-10T06:50:52.279Z"
+          },
+          "createdAt": "2026-06-10T06:50:52.283Z",
+          "updatedAt": "2026-06-10T06:50:52.283Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a29094a1ebd72619c56f97d",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a29094a1ebd72619c56f976",
+            "type": "equipment",
+            "code": "helmet4",
+            "skills": {
+              "criticalDamages": 81
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-10T06:50:50.953Z"
+          },
+          "createdAt": "2026-06-10T06:50:50.957Z",
+          "updatedAt": "2026-06-10T06:50:50.957Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a2909498208d8692db43fb6",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a2909498208d8692db43faf",
+            "type": "equipment",
+            "code": "pants4",
+            "skills": {
+              "armor": 21
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-10T06:50:49.626Z"
+          },
+          "createdAt": "2026-06-10T06:50:49.631Z",
+          "updatedAt": "2026-06-10T06:50:49.631Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a290931fe3daa958eb367eb",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a290931fe3daa958eb367e5",
+            "code": "sniper",
+            "skills": {
+              "attack": 101,
+              "criticalChance": 20
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-10T06:50:25.312Z"
+          },
+          "createdAt": "2026-06-10T06:50:25.317Z",
+          "updatedAt": "2026-06-10T06:50:25.317Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a28f4e96e12823c6a8f403c",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a28f4e96e12823c6a8f4036",
+            "code": "knife",
+            "skills": {
+              "attack": 29,
+              "criticalChance": 4
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-10T05:23:53.764Z"
+          },
+          "createdAt": "2026-06-10T05:23:53.768Z",
+          "updatedAt": "2026-06-10T05:23:53.768Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a28f4e96e12823c6a8f3dd0",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a28f4e96e12823c6a8f3dca",
+            "code": "knife",
+            "skills": {
+              "attack": 36,
+              "criticalChance": 1
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-10T05:23:53.088Z"
+          },
+          "createdAt": "2026-06-10T05:23:53.091Z",
+          "updatedAt": "2026-06-10T05:23:53.091Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a28f4e807391546afccd4d9",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a28f4e807391546afccd4d2",
+            "type": "equipment",
+            "code": "boots1",
+            "skills": {
+              "dodge": 3
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-10T05:23:52.548Z"
+          },
+          "createdAt": "2026-06-10T05:23:52.552Z",
+          "updatedAt": "2026-06-10T05:23:52.552Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a28f4e8cebf830f3fab0970",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a28f4e8cebf830f3fab096a",
+            "code": "knife",
+            "skills": {
+              "attack": 36,
+              "criticalChance": 4
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-10T05:23:52.110Z"
+          },
+          "createdAt": "2026-06-10T05:23:52.113Z",
+          "updatedAt": "2026-06-10T05:23:52.113Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a28f4e767e8b51c079ca7b4",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a28f4e767e8b51c079ca7ad",
+            "type": "equipment",
+            "code": "gloves1",
+            "skills": {
+              "precision": 3
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-10T05:23:51.669Z"
+          },
+          "createdAt": "2026-06-10T05:23:51.672Z",
+          "updatedAt": "2026-06-10T05:23:51.672Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a28f4e783c8c635cca99f21",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a28f4e783c8c635cca99f1a",
+            "type": "equipment",
+            "code": "pants1",
+            "skills": {
+              "armor": 5
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-10T05:23:51.203Z"
+          },
+          "createdAt": "2026-06-10T05:23:51.207Z",
+          "updatedAt": "2026-06-10T05:23:51.207Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a28f4e6a1ab67e0504865bd",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a28f4e6a1ab67e0504865b6",
+            "type": "equipment",
+            "code": "boots1",
+            "skills": {
+              "dodge": 2
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-10T05:23:50.785Z"
+          },
+          "createdAt": "2026-06-10T05:23:50.789Z",
+          "updatedAt": "2026-06-10T05:23:50.789Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a28f4e6e44fba0545ef0943",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a28f4e6e44fba0545ef093d",
+            "code": "knife",
+            "skills": {
+              "attack": 27,
+              "criticalChance": 3
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-10T05:23:50.353Z"
+          },
+          "createdAt": "2026-06-10T05:23:50.356Z",
+          "updatedAt": "2026-06-10T05:23:50.356Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a28f4e567e8b51c079c9f3d",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a28f4e567e8b51c079c9f36",
+            "type": "equipment",
+            "code": "pants1",
+            "skills": {
+              "armor": 1
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-10T05:23:49.859Z"
+          },
+          "createdAt": "2026-06-10T05:23:49.863Z",
+          "updatedAt": "2026-06-10T05:23:49.863Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a28f4e5e44fba0545ef078a",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a28f4e5e44fba0545ef0783",
+            "type": "equipment",
+            "code": "chest1",
+            "skills": {
+              "armor": 3
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-10T05:23:49.307Z"
+          },
+          "createdAt": "2026-06-10T05:23:49.311Z",
+          "updatedAt": "2026-06-10T05:23:49.311Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a28f4e5e9784ecb59f43420",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a28f4e5e9784ecb59f43419",
+            "type": "equipment",
+            "code": "boots1",
+            "skills": {
+              "dodge": 5
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-10T05:23:49.017Z"
+          },
+          "createdAt": "2026-06-10T05:23:49.022Z",
+          "updatedAt": "2026-06-10T05:23:49.022Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a264ccc67e8b51c0738b6ae",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a264ccc67e8b51c0738b6a7",
+            "type": "equipment",
+            "code": "chest1",
+            "skills": {
+              "armor": 4
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-08T05:02:04.684Z"
+          },
+          "createdAt": "2026-06-08T05:02:04.689Z",
+          "updatedAt": "2026-06-08T05:02:04.689Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a25837d67e8b51c07eac96b",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a25837d67e8b51c07eac964",
+            "type": "equipment",
+            "code": "gloves4",
+            "skills": {
+              "precision": 22
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-07T14:43:09.020Z"
+          },
+          "createdAt": "2026-06-07T14:43:09.024Z",
+          "updatedAt": "2026-06-07T14:43:09.024Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a25837c0924b5bbdfe0f24d",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a25837c0924b5bbdfe0f246",
+            "type": "equipment",
+            "code": "gloves4",
+            "skills": {
+              "precision": 24
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-07T14:43:08.226Z"
+          },
+          "createdAt": "2026-06-07T14:43:08.231Z",
+          "updatedAt": "2026-06-07T14:43:08.231Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a25837b67e8b51c07eabd29",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a25837b67e8b51c07eabd22",
+            "type": "equipment",
+            "code": "helmet4",
+            "skills": {
+              "criticalDamages": 88
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-07T14:43:07.176Z"
+          },
+          "createdAt": "2026-06-07T14:43:07.180Z",
+          "updatedAt": "2026-06-07T14:43:07.180Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a258379e6f492db4ac54afe",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a258379e6f492db4ac54af7",
+            "type": "equipment",
+            "code": "gloves4",
+            "skills": {
+              "precision": 24
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-07T14:43:05.657Z"
+          },
+          "createdAt": "2026-06-07T14:43:05.662Z",
+          "updatedAt": "2026-06-07T14:43:05.662Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a258379aacfdf8a233f21c9",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a258379aacfdf8a233f21c2",
+            "type": "equipment",
+            "code": "helmet4",
+            "skills": {
+              "criticalDamages": 87
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-07T14:43:05.066Z"
+          },
+          "createdAt": "2026-06-07T14:43:05.072Z",
+          "updatedAt": "2026-06-07T14:43:05.072Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a2583787d4c5a69f224163d",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a2583787d4c5a69f2241633",
+            "type": "equipment",
+            "code": "chest4",
+            "skills": {
+              "armor": 26
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-07T14:43:04.484Z"
+          },
+          "createdAt": "2026-06-07T14:43:04.489Z",
+          "updatedAt": "2026-06-07T14:43:04.489Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a243b4c0635095f1fb208ac",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a243b4c0635095f1fb208a5",
+            "type": "equipment",
+            "code": "pants1",
+            "skills": {
+              "armor": 1
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-06T15:22:52.728Z"
+          },
+          "createdAt": "2026-06-06T15:22:52.732Z",
+          "updatedAt": "2026-06-06T15:22:52.732Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a243b4c0635095f1fb20819",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a243b4c0635095f1fb20812",
+            "type": "equipment",
+            "code": "pants1",
+            "skills": {
+              "armor": 3
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-06T15:22:52.284Z"
+          },
+          "createdAt": "2026-06-06T15:22:52.288Z",
+          "updatedAt": "2026-06-06T15:22:52.288Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a243b4b919f3c8d7c92898a",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a243b4b919f3c8d7c928983",
+            "type": "equipment",
+            "code": "gloves1",
+            "skills": {
+              "precision": 1
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-06T15:22:51.580Z"
+          },
+          "createdAt": "2026-06-06T15:22:51.585Z",
+          "updatedAt": "2026-06-06T15:22:51.585Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a243b4bcebf830f3f499152",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a243b4bcebf830f3f49914b",
+            "type": "equipment",
+            "code": "boots1",
+            "skills": {
+              "dodge": 4
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-06T15:22:51.084Z"
+          },
+          "createdAt": "2026-06-06T15:22:51.088Z",
+          "updatedAt": "2026-06-06T15:22:51.088Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a243b4a7c1b54a3b9baba7d",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a243b4a7c1b54a3b9baba76",
+            "type": "equipment",
+            "code": "pants1",
+            "skills": {
+              "armor": 2
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-06T15:22:50.678Z"
+          },
+          "createdAt": "2026-06-06T15:22:50.682Z",
+          "updatedAt": "2026-06-06T15:22:50.682Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a243b4a0635095f1fb20501",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a243b4a0635095f1fb204fa",
+            "type": "equipment",
+            "code": "pants1",
+            "skills": {
+              "armor": 1
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-06T15:22:50.123Z"
+          },
+          "createdAt": "2026-06-06T15:22:50.127Z",
+          "updatedAt": "2026-06-06T15:22:50.127Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a243b490635095f1fb204cb",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a243b490635095f1fb204c4",
+            "type": "equipment",
+            "code": "pants1",
+            "skills": {
+              "armor": 3
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-06T15:22:49.675Z"
+          },
+          "createdAt": "2026-06-06T15:22:49.679Z",
+          "updatedAt": "2026-06-06T15:22:49.679Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a243b49b0924b6f4dbade4b",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a243b49b0924b6f4dbade45",
+            "code": "knife",
+            "skills": {
+              "attack": 39,
+              "criticalChance": 3
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-06T15:22:49.224Z"
+          },
+          "createdAt": "2026-06-06T15:22:49.228Z",
+          "updatedAt": "2026-06-06T15:22:49.228Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a243b48b0924b6f4dbadd91",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a243b48b0924b6f4dbadd8a",
+            "type": "equipment",
+            "code": "gloves1",
+            "skills": {
+              "precision": 5
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-06T15:22:48.786Z"
+          },
+          "createdAt": "2026-06-06T15:22:48.790Z",
+          "updatedAt": "2026-06-06T15:22:48.790Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a243b48cebf830f3f498d7c",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a243b48cebf830f3f498d75",
+            "type": "equipment",
+            "code": "gloves1",
+            "skills": {
+              "precision": 4
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-06T15:22:48.260Z"
+          },
+          "createdAt": "2026-06-06T15:22:48.264Z",
+          "updatedAt": "2026-06-06T15:22:48.264Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a243b47cebf830f3f498d12",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a243b47cebf830f3f498d0b",
+            "type": "equipment",
+            "code": "chest1",
+            "skills": {
+              "armor": 4
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-06T15:22:47.758Z"
+          },
+          "createdAt": "2026-06-06T15:22:47.761Z",
+          "updatedAt": "2026-06-06T15:22:47.761Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a243b47cebf830f3f498cab",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a243b47cebf830f3f498ca4",
+            "type": "equipment",
+            "code": "chest1",
+            "skills": {
+              "armor": 5
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-06T15:22:47.385Z"
+          },
+          "createdAt": "2026-06-06T15:22:47.389Z",
+          "updatedAt": "2026-06-06T15:22:47.389Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a243b46cebf830f3f498c18",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a243b46cebf830f3f498c12",
+            "code": "knife",
+            "skills": {
+              "attack": 30,
+              "criticalChance": 4
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-06T15:22:46.908Z"
+          },
+          "createdAt": "2026-06-06T15:22:46.912Z",
+          "updatedAt": "2026-06-06T15:22:46.912Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a243b46b0924b6f4dbadc39",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a243b46b0924b6f4dbadc33",
+            "code": "knife",
+            "skills": {
+              "attack": 31,
+              "criticalChance": 1
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-06T15:22:46.493Z"
+          },
+          "createdAt": "2026-06-06T15:22:46.497Z",
+          "updatedAt": "2026-06-06T15:22:46.497Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a243b46919f3c8d7c9279c9",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a243b45919f3c8d7c9279c2",
+            "type": "equipment",
+            "code": "chest1",
+            "skills": {
+              "armor": 2
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-06T15:22:45.999Z"
+          },
+          "createdAt": "2026-06-06T15:22:46.004Z",
+          "updatedAt": "2026-06-06T15:22:46.004Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a243b457d4c5a69f2844588",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a243b457d4c5a69f2844582",
+            "code": "knife",
+            "skills": {
+              "attack": 37,
+              "criticalChance": 3
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-06T15:22:45.479Z"
+          },
+          "createdAt": "2026-06-06T15:22:45.482Z",
+          "updatedAt": "2026-06-06T15:22:45.482Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a243b44cebf830f3f497f3b",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a243b44cebf830f3f497f34",
+            "type": "equipment",
+            "code": "gloves1",
+            "skills": {
+              "precision": 3
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-06T15:22:44.206Z"
+          },
+          "createdAt": "2026-06-06T15:22:44.210Z",
+          "updatedAt": "2026-06-06T15:22:44.210Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a243b437c1b54a3b9bab1e3",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a243b437c1b54a3b9bab1dd",
+            "code": "knife",
+            "skills": {
+              "attack": 36,
+              "criticalChance": 4
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-06T15:22:43.674Z"
+          },
+          "createdAt": "2026-06-06T15:22:43.677Z",
+          "updatedAt": "2026-06-06T15:22:43.677Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a243b43b0924b6f4dbad9c1",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a243b43b0924b6f4dbad9ba",
+            "type": "equipment",
+            "code": "pants1",
+            "skills": {
+              "armor": 2
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-06T15:22:43.195Z"
+          },
+          "createdAt": "2026-06-06T15:22:43.200Z",
+          "updatedAt": "2026-06-06T15:22:43.200Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a243b420635095f1fb1fcf2",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a243b420635095f1fb1fceb",
+            "type": "equipment",
+            "code": "gloves1",
+            "skills": {
+              "precision": 2
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-06T15:22:42.726Z"
+          },
+          "createdAt": "2026-06-06T15:22:42.730Z",
+          "updatedAt": "2026-06-06T15:22:42.730Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a243b420635095f1fb1fc0b",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a243b420635095f1fb1fc04",
+            "type": "equipment",
+            "code": "boots1",
+            "skills": {
+              "dodge": 3
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-06T15:22:42.268Z"
+          },
+          "createdAt": "2026-06-06T15:22:42.272Z",
+          "updatedAt": "2026-06-06T15:22:42.272Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a243b410635095f1fb1f9e1",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a243b410635095f1fb1f9da",
+            "type": "equipment",
+            "code": "chest1",
+            "skills": {
+              "armor": 4
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-06T15:22:41.803Z"
+          },
+          "createdAt": "2026-06-06T15:22:41.807Z",
+          "updatedAt": "2026-06-06T15:22:41.807Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a243b41cebf830f3f4974db",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a243b41cebf830f3f4974d4",
+            "type": "equipment",
+            "code": "helmet1",
+            "skills": {
+              "criticalDamages": 9
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-06T15:22:41.444Z"
+          },
+          "createdAt": "2026-06-06T15:22:41.448Z",
+          "updatedAt": "2026-06-06T15:22:41.448Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a243b41b0924b6f4dbad677",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a243b41b0924b6f4dbad670",
+            "type": "equipment",
+            "code": "chest1",
+            "skills": {
+              "armor": 5
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-06T15:22:41.015Z"
+          },
+          "createdAt": "2026-06-06T15:22:41.018Z",
+          "updatedAt": "2026-06-06T15:22:41.018Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a243b400635095f1fb1f370",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a243b400635095f1fb1f369",
+            "type": "equipment",
+            "code": "pants1",
+            "skills": {
+              "armor": 2
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-06T15:22:40.580Z"
+          },
+          "createdAt": "2026-06-06T15:22:40.585Z",
+          "updatedAt": "2026-06-06T15:22:40.585Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a243b407d4c5a69f28436a4",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a243b407d4c5a69f284369d",
+            "type": "equipment",
+            "code": "boots1",
+            "skills": {
+              "dodge": 3
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-06T15:22:40.139Z"
+          },
+          "createdAt": "2026-06-06T15:22:40.143Z",
+          "updatedAt": "2026-06-06T15:22:40.143Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a225d587137ad5344d2a98c",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a225d587137ad5344d2a985",
+            "type": "equipment",
+            "code": "boots1",
+            "skills": {
+              "dodge": 4
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-05T05:23:36.186Z"
+          },
+          "createdAt": "2026-06-05T05:23:36.190Z",
+          "updatedAt": "2026-06-05T05:23:36.190Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a211726909e0b0075df0cc9",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a211726909e0b0075df0cc3",
+            "code": "sniper",
+            "skills": {
+              "attack": 127,
+              "criticalChance": 20
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-04T06:11:50.987Z"
+          },
+          "createdAt": "2026-06-04T06:11:50.990Z",
+          "updatedAt": "2026-06-04T06:11:50.990Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a21171a3ab0d6bb720e747e",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a21171a3ab0d6bb720e7478",
+            "code": "sniper",
+            "skills": {
+              "attack": 108,
+              "criticalChance": 16
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-04T06:11:38.883Z"
+          },
+          "createdAt": "2026-06-04T06:11:38.887Z",
+          "updatedAt": "2026-06-04T06:11:38.887Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a2117191aa289ec19bdc120",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a2117191aa289ec19bdc119",
+            "type": "equipment",
+            "code": "pants4",
+            "skills": {
+              "armor": 28
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-04T06:11:37.369Z"
+          },
+          "createdAt": "2026-06-04T06:11:37.373Z",
+          "updatedAt": "2026-06-04T06:11:37.373Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a2117113ab0d6bb720e6557",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a2117113ab0d6bb720e6550",
+            "type": "equipment",
+            "code": "boots4",
+            "skills": {
+              "dodge": 25
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-04T06:11:29.583Z"
+          },
+          "createdAt": "2026-06-04T06:11:29.587Z",
+          "updatedAt": "2026-06-04T06:11:29.587Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a21170f58af077288e88bad",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a21170f58af077288e88ba6",
+            "type": "equipment",
+            "code": "boots4",
+            "skills": {
+              "dodge": 22
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-04T06:11:27.869Z"
+          },
+          "createdAt": "2026-06-04T06:11:27.874Z",
+          "updatedAt": "2026-06-04T06:11:27.874Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a2117094c357b75e07c2ffd",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a2117094c357b75e07c2ff6",
+            "type": "equipment",
+            "code": "chest4",
+            "skills": {
+              "armor": 23
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-04T06:11:21.641Z"
+          },
+          "createdAt": "2026-06-04T06:11:21.645Z",
+          "updatedAt": "2026-06-04T06:11:21.645Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a2116f63ab0d6bb720e227f",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a2116f63ab0d6bb720e2278",
+            "type": "equipment",
+            "code": "helmet4",
+            "skills": {
+              "criticalDamages": 89
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-04T06:11:02.900Z"
+          },
+          "createdAt": "2026-06-04T06:11:02.905Z",
+          "updatedAt": "2026-06-04T06:11:02.905Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a2116f5b07cbcda97351e06",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a2116f5b07cbcda97351dff",
+            "type": "equipment",
+            "code": "gloves4",
+            "skills": {
+              "precision": 22
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-04T06:11:01.153Z"
+          },
+          "createdAt": "2026-06-04T06:11:01.160Z",
+          "updatedAt": "2026-06-04T06:11:01.160Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a2116eb28dfcd3745641196",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a2116eb28dfcd374564118f",
+            "type": "equipment",
+            "code": "chest4",
+            "skills": {
+              "armor": 27
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-04T06:10:51.970Z"
+          },
+          "createdAt": "2026-06-04T06:10:51.973Z",
+          "updatedAt": "2026-06-04T06:10:51.973Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a2116ea9b6366f558f7982c",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a2116ea9b6366f558f79825",
+            "type": "equipment",
+            "code": "chest4",
+            "skills": {
+              "armor": 26
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-04T06:10:50.314Z"
+          },
+          "createdAt": "2026-06-04T06:10:50.317Z",
+          "updatedAt": "2026-06-04T06:10:50.317Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a211057909e0b0075dc5576",
+          "itemCode": "scraps",
+          "quantity": 1458,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a211057909e0b0075dc556f",
+            "type": "equipment",
+            "code": "boots6",
+            "skills": {
+              "dodge": 54
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-04T05:42:47.425Z"
+          },
+          "createdAt": "2026-06-04T05:42:47.431Z",
+          "updatedAt": "2026-06-04T05:42:47.431Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a201ded8bd7c76391564a63",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a201ded8bd7c76391564a5d",
+            "code": "sniper",
+            "skills": {
+              "attack": 107,
+              "criticalChance": 18
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-03T12:28:29.790Z"
+          },
+          "createdAt": "2026-06-03T12:28:29.793Z",
+          "updatedAt": "2026-06-03T12:28:29.793Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a201de7251daad68f6e8835",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a201de7251daad68f6e882e",
+            "type": "equipment",
+            "code": "chest4",
+            "skills": {
+              "armor": 28
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-03T12:28:23.686Z"
+          },
+          "createdAt": "2026-06-03T12:28:23.691Z",
+          "updatedAt": "2026-06-03T12:28:23.691Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a201ddf8bd7c76391562f22",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a201ddf8bd7c76391562f1b",
+            "type": "equipment",
+            "code": "chest4",
+            "skills": {
+              "armor": 27
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-03T12:28:15.912Z"
+          },
+          "createdAt": "2026-06-03T12:28:15.917Z",
+          "updatedAt": "2026-06-03T12:28:15.917Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a201dd9638346b7eeea8c27",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a201dd9638346b7eeea8c20",
+            "type": "equipment",
+            "code": "boots4",
+            "skills": {
+              "dodge": 24
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-03T12:28:09.635Z"
+          },
+          "createdAt": "2026-06-03T12:28:09.640Z",
+          "updatedAt": "2026-06-03T12:28:09.640Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a201dd3c8aa872f6b898e1c",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a201dd3c8aa872f6b898e15",
+            "type": "equipment",
+            "code": "pants4",
+            "skills": {
+              "armor": 30
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-03T12:28:03.414Z"
+          },
+          "createdAt": "2026-06-03T12:28:03.418Z",
+          "updatedAt": "2026-06-03T12:28:03.418Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a201dc8c8aa872f6b8971a7",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a201dc8c8aa872f6b8971a1",
+            "code": "sniper",
+            "skills": {
+              "attack": 126,
+              "criticalChance": 18
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-03T12:27:52.089Z"
+          },
+          "createdAt": "2026-06-03T12:27:52.093Z",
+          "updatedAt": "2026-06-03T12:27:52.093Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a201dbf8bd7c7639155f258",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a201dbf8bd7c7639155f252",
+            "code": "sniper",
+            "skills": {
+              "attack": 110,
+              "criticalChance": 17
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-03T12:27:43.848Z"
+          },
+          "createdAt": "2026-06-03T12:27:43.851Z",
+          "updatedAt": "2026-06-03T12:27:43.851Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a201db7638346b7eeea49c6",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a201db7638346b7eeea49c0",
+            "code": "sniper",
+            "skills": {
+              "attack": 126,
+              "criticalChance": 18
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-03T12:27:35.216Z"
+          },
+          "createdAt": "2026-06-03T12:27:35.220Z",
+          "updatedAt": "2026-06-03T12:27:35.220Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a201dae9f8a27d8994af6d5",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a201dae9f8a27d8994af6ce",
+            "type": "equipment",
+            "code": "boots4",
+            "skills": {
+              "dodge": 25
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-03T12:27:26.450Z"
+          },
+          "createdAt": "2026-06-03T12:27:26.454Z",
+          "updatedAt": "2026-06-03T12:27:26.454Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a201da51fc8d36622e0c7b4",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a201da51fc8d36622e0c7ad",
+            "type": "equipment",
+            "code": "helmet4",
+            "skills": {
+              "criticalDamages": 81
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-03T12:27:17.971Z"
+          },
+          "createdAt": "2026-06-03T12:27:17.975Z",
+          "updatedAt": "2026-06-03T12:27:17.975Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a201d388d02aec36347316e",
+          "itemCode": "scraps",
+          "quantity": 162,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a201d388d02aec363473168",
+            "code": "sniper",
+            "skills": {
+              "attack": 116,
+              "criticalChance": 17
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-03T12:25:28.450Z"
+          },
+          "createdAt": "2026-06-03T12:25:28.453Z",
+          "updatedAt": "2026-06-03T12:25:28.453Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a1fae06b7969c5eefc406f8",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a1fae06b7969c5eefc406f1",
+            "type": "equipment",
+            "code": "pants1",
+            "skills": {
+              "armor": 2
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-03T04:31:02.229Z"
+          },
+          "createdAt": "2026-06-03T04:31:02.234Z",
+          "updatedAt": "2026-06-03T04:31:02.234Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a1e63edf77cf1b076b51f01",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a1e63edf77cf1b076b51efa",
+            "type": "equipment",
+            "code": "gloves1",
+            "skills": {
+              "precision": 4
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-02T05:02:37.866Z"
+          },
+          "createdAt": "2026-06-02T05:02:37.869Z",
+          "updatedAt": "2026-06-02T05:02:37.869Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a1defb92d8918f83180de0c",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a1defb92d8918f83180de05",
+            "type": "equipment",
+            "code": "chest1",
+            "skills": {
+              "armor": 1
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-01T20:46:49.824Z"
+          },
+          "createdAt": "2026-06-01T20:46:49.828Z",
+          "updatedAt": "2026-06-01T20:46:49.828Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a1defb8ddcfdb2b05c8862f",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a1defb8ddcfdb2b05c88629",
+            "code": "knife",
+            "skills": {
+              "attack": 27,
+              "criticalChance": 5
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-01T20:46:48.495Z"
+          },
+          "createdAt": "2026-06-01T20:46:48.499Z",
+          "updatedAt": "2026-06-01T20:46:48.499Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a1defb8e3b0703751a817aa",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a1defb8e3b0703751a817a3",
+            "type": "equipment",
+            "code": "pants1",
+            "skills": {
+              "armor": 3
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-01T20:46:48.172Z"
+          },
+          "createdAt": "2026-06-01T20:46:48.176Z",
+          "updatedAt": "2026-06-01T20:46:48.176Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a1defb7f8ce710dd892884b",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a1defb7f8ce710dd8928844",
+            "type": "equipment",
+            "code": "chest1",
+            "skills": {
+              "armor": 1
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-01T20:46:47.922Z"
+          },
+          "createdAt": "2026-06-01T20:46:47.926Z",
+          "updatedAt": "2026-06-01T20:46:47.926Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a1defb7ecade135ac9e2645",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a1defb7ecade135ac9e263e",
+            "type": "equipment",
+            "code": "chest1",
+            "skills": {
+              "armor": 2
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-01T20:46:47.594Z"
+          },
+          "createdAt": "2026-06-01T20:46:47.597Z",
+          "updatedAt": "2026-06-01T20:46:47.597Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a1def9f70b24c6ad077c5bf",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a1def9f70b24c6ad077c5b8",
+            "type": "equipment",
+            "code": "helmet1",
+            "skills": {
+              "criticalDamages": 14
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-01T20:46:23.127Z"
+          },
+          "createdAt": "2026-06-01T20:46:23.131Z",
+          "updatedAt": "2026-06-01T20:46:23.131Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a1d042627f06029acea8e4d",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a1d042627f06029acea8e46",
+            "type": "equipment",
+            "code": "pants1",
+            "skills": {
+              "armor": 3
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-06-01T04:01:42.606Z"
+          },
+          "createdAt": "2026-06-01T04:01:42.611Z",
+          "updatedAt": "2026-06-01T04:01:42.611Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a1a808708fa267236ca2b7a",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a1a808708fa267236ca2b74",
+            "code": "knife",
+            "skills": {
+              "attack": 38,
+              "criticalChance": 2
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-05-30T06:15:35.029Z"
+          },
+          "createdAt": "2026-05-30T06:15:35.032Z",
+          "updatedAt": "2026-05-30T06:15:35.032Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a1927c80bccfa02e2753b58",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a1927c80bccfa02e2753b51",
+            "type": "equipment",
+            "code": "chest1",
+            "skills": {
+              "armor": 2
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-05-29T05:44:40.401Z"
+          },
+          "createdAt": "2026-05-29T05:44:40.406Z",
+          "updatedAt": "2026-05-29T05:44:40.406Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a1529766d2eabe146eaecda",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a1529766d2eabe146eaecd3",
+            "type": "equipment",
+            "code": "helmet1",
+            "skills": {
+              "criticalDamages": 15
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-05-26T05:02:46.936Z"
+          },
+          "createdAt": "2026-05-26T05:02:46.940Z",
+          "updatedAt": "2026-05-26T05:02:46.940Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a101a82299194a1dbb2517b",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a101a82299194a1dbb25175",
+            "code": "knife",
+            "skills": {
+              "attack": 40,
+              "criticalChance": 5
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-05-22T08:57:38.663Z"
+          },
+          "createdAt": "2026-05-22T08:57:38.667Z",
+          "updatedAt": "2026-05-22T08:57:38.667Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a0bfbdd7849346b8310523e",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a0bfbdd7849346b83105238",
+            "code": "knife",
+            "skills": {
+              "attack": 40,
+              "criticalChance": 3
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-05-19T05:57:49.442Z"
+          },
+          "createdAt": "2026-05-19T05:57:49.447Z",
+          "updatedAt": "2026-05-19T05:57:49.447Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a0bfbdc09b61f5776c1afeb",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a0bfbdc09b61f5776c1afe5",
+            "code": "knife",
+            "skills": {
+              "attack": 26,
+              "criticalChance": 3
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-05-19T05:57:48.805Z"
+          },
+          "createdAt": "2026-05-19T05:57:48.809Z",
+          "updatedAt": "2026-05-19T05:57:48.809Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a0bfbdc09b61f5776c1af56",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a0bfbdc09b61f5776c1af4f",
+            "type": "equipment",
+            "code": "boots1",
+            "skills": {
+              "dodge": 3
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-05-19T05:57:48.253Z"
+          },
+          "createdAt": "2026-05-19T05:57:48.257Z",
+          "updatedAt": "2026-05-19T05:57:48.257Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a0bfbcb4279ca21d35357bf",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a0bfbcb4279ca21d35357b9",
+            "code": "knife",
+            "skills": {
+              "attack": 40,
+              "criticalChance": 3
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-05-19T05:57:31.841Z"
+          },
+          "createdAt": "2026-05-19T05:57:31.844Z",
+          "updatedAt": "2026-05-19T05:57:31.844Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a0a86d02e2bc5c666fa784a",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a0a86d02e2bc5c666fa7843",
+            "type": "equipment",
+            "code": "gloves1",
+            "skills": {
+              "precision": 1
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-05-18T03:26:08.578Z"
+          },
+          "createdAt": "2026-05-18T03:26:08.582Z",
+          "updatedAt": "2026-05-18T03:26:08.582Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a06ce89499a5dc70354bc16",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a06ce89499a5dc70354bc10",
+            "code": "knife",
+            "skills": {
+              "attack": 36,
+              "criticalChance": 3
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-05-15T07:43:05.131Z"
+          },
+          "createdAt": "2026-05-15T07:43:05.137Z",
+          "updatedAt": "2026-05-15T07:43:05.137Z",
+          "__v": 0
+        },
+        {
+          "_id": "6a04073a4f6c225d25d1c8bf",
+          "itemCode": "scraps",
+          "quantity": 6,
+          "sellerId": "6955aef351fac17d4ceee491",
+          "buyerId": "6955aef351fac17d4ceee491",
+          "transactionType": "craftItem",
+          "item": {
+            "_id": "6a04073a4f6c225d25d1c8b8",
+            "type": "equipment",
+            "code": "boots1",
+            "skills": {
+              "dodge": 3
+            },
+            "state": 100,
+            "maxState": 100,
+            "quantity": 1,
+            "lastAcquisitionAt": "2026-05-13T05:08:10.164Z"
+          },
+          "createdAt": "2026-05-13T05:08:10.168Z",
+          "updatedAt": "2026-05-13T05:08:10.168Z",
+          "__v": 0
+        }
+      ],
+      "nextCursor": "Wed May 13 2026 05:08:10 GMT+0000 (Coordinated Universal Time)|6a04073a4f6c225d25d1c8bf"
+    }
+  }
+}

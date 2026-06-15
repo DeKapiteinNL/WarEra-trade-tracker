@@ -1,0 +1,28 @@
+# Secrets — NOOIT committen
+.env
+
+# Database (lokaal bestand)
+*.db
+# ...maar de seed-database moet wél mee (eerste-start data in de cloud)
+!backend/seed/warera_seed.db
+
+# Backups / stale bestanden
+*.bak
+*.stale*
+
+# Agent/editor lokale config
+.claude/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

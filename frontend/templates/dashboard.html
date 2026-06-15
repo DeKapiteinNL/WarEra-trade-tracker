@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WarEra Trade Tracker</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div class="header">
+    <h1>WarEra Trade Tracker</h1>
+    <div class="header-right">
+        <span class="sync-badge" id="sync-badge" title="Status van de laatste sync">—</span>
+        <div class="sync-status" id="sync-status"></div>
+        <button id="sync-btn" class="sync-btn">Sync nu</button>
+    </div>
+</div>
+
+<!-- Periode filter — altijd zichtbaar -->
+<div class="period-filter">
+    <button class="period-btn" data-days="1">Vandaag</button>
+    <button class="period-btn active" data-days="7">7 dagen</button>
+    <button class="period-btn" data-days="30">30 dagen</button>
+    <button class="period-btn">All-time</button>
+    <span class="period-custom">
+        <input type="number" id="period-custom-input" min="1" step="1" placeholder="dagen" title="Eigen aantal dagen terug">
+        <button class="period-btn" id="period-custom-btn" type="button">Toepassen</button>
+    </span>
+</div>
+
+<!-- KPI balk — 5 tiles -->
+<div class="kpi-row">
+    <div class="kpi kpi--accent">
+        <div class="label" id="pnl-trading-label" title="FIFO: markt-buys gematcht tegen markt-sells. Pure trading-winst (wat je geflipt hebt) in deze periode.">Trading-winst</div>
+        <div class="value neu" id="pnl-trading">—</div>
+    </div>
+    <div class="kpi">
+        <div class="label" id="pnl-factory-label" title="Bruto opbrengst van verkopen zonder koop-lot = verkoop van fabrieks-/basisgoederen. Geen kostbasis.">Inkomen fabrieken</div>
+        <div class="value neu" id="pnl-factory">—</div>
+    </div>
+    <div class="kpi">
+        <div class="label" id="pnl-invested-label" title="Totaal besteed aan markt-aankopen in deze periode.">Geïnvesteerd</div>
+        <div class="value neu" id="pnl-invested">—</div>
+    </div>
+    <div class="kpi">
+        <div class="label" id="pnl-revenue-label" title="Totale opbrengst uit markt-verkopen in deze periode.">Omzet</div>
+        <div class="value neu" id="pnl-revenue">—</div>
+    </div>
+    <div class="kpi">
+        <div class="label" title="Waarde van ingekochte goederen die nog niet verkocht/verbruikt zijn, tegen gemiddelde inkoopprijs (nu).">Inkoopvoorraad</div>
+        <div class="value neu" id="pnl-inkoop">—</div>
+    </div>
+    <div class="kpi">
+        <div class="label" id="pnl-avg-label" title="Gemiddelde trading-winst per dag in deze periode.">Gem. winst/dag</div>
+        <div class="value neu" id="pnl-avg">—</div>
+    </div>
+</div>
+
+<!-- Tab navigatie -->
+<div class="tab-nav">
+    <button class="tab-btn active" data-tab="overview">Overzicht</button>
+    <button class="tab-btn" data-tab="crafting">Crafting &amp; rendement</button>
+    <button class="tab-btn" data-tab="inventory">Voorraadtelling</button>
+</div>
+
+<!-- ===== TAB: OVERZICHT ===== -->
+<div id="tab-overview" class="tab-panel tab-panel--active">
+
+    <div class="card">
+        <h2>P&amp;L per dag <span class="chart-granularity-group">
+            <button class="chart-btn active" data-granularity="day">Dag</button>
+            <button class="chart-btn" data-granularity="week">Week</button>
+        </span></h2>
+        <div class="chart-wrap">
+            <canvas id="pnl-chart"></canvas>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Trading-flips <span class="meta" id="trading-total"></span></h2>
+        <p class="meta" style="margin-bottom:10px">Pure markt-winst via FIFO: gematchte buy↔sell per product. "Geflipt" = gematchte hoeveelheid (kan nooit meer zijn dan gekocht). Fabrieksverkopen tellen hier niet mee (zie KPI "Inkomen fabrieken").</p>
+        <table id="trading-table">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th class="right">Geflipt (qty)</th>
+                    <th class="right">Gem. inkoop</th>
+                    <th class="right">Gem. verkoop</th>
+                    <th class="right">FIFO-winst</th>
+                </tr>
+            </thead>
+            <tbody id="trading-body">
+                <tr><td colspan="5" class="empty-cell">Laden…</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Gekocht / verkocht <span class="meta" id="flow-period-label"></span></h2>
+        <table id="flow-table">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th class="right">Gekocht (qty)</th>
+                    <th class="right">Gem. koopprijs</th>
+                    <th class="right">Verkocht (qty)</th>
+                    <th class="right">Gem. verkoopprijs</th>
+                    <th class="right">Geldverschil</th>
+                </tr>
+            </thead>
+            <tbody id="flow-body">
+                <tr><td colspan="6" class="empty-cell">Laden…</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Inkoopvoorraad <span class="meta" id="inkoop-total"></span></h2>
+        <p class="meta" style="margin-bottom:10px">Ingekochte goederen die nog niet verkocht/verbruikt zijn (resterende buy-lots), tegen gemiddelde inkoopprijs. Unr. P&amp;L = waarde tegen huidige marktprijs t.o.v. inkoop.</p>
+        <table id="inkoop-table">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th class="right">Voorraad</th>
+                    <th class="right">Gem. inkoopprijs</th>
+                    <th class="right">Marktprijs</th>
+                    <th class="right">Boekwaarde</th>
+                    <th class="right">Unr. P&amp;L</th>
+                </tr>
+            </thead>
+            <tbody id="inkoop-body">
+                <tr><td colspan="6" class="empty-cell">Laden…</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- ===== TAB: CRAFTING ===== -->
+<div id="tab-crafting" class="tab-panel">
+
+    <div class="kpi-row kpi-row--small">
+        <div class="kpi kpi--accent">
+            <div class="label" title="Gerealiseerd op gecrafte gear die verkocht is: netto opbrengst (−1% tax) min ingrediëntkosten.">Craft-winst</div>
+            <div class="value neu" id="eq-craft">—</div>
+        </div>
+        <div class="kpi">
+            <div class="label" title="Gerealiseerd op gekochte gear die weer verkocht is (flippen): netto opbrengst min aankoopprijs.">Flip-winst</div>
+            <div class="value neu" id="eq-flip">—</div>
+        </div>
+        <div class="kpi">
+            <div class="label" title="Som van craft- en flip-winst.">Totaal equipment</div>
+            <div class="value neu" id="eq-total">—</div>
+        </div>
+        <div class="kpi">
+            <div class="label" title="Verkopen zonder gekoppelde acquisitie (gear van vóór de historie of uit cases). Winst onbekend; alleen netto opbrengst.">Externe verkopen</div>
+            <div class="value neu" id="eq-external" style="font-size:1.1rem">—</div>
+        </div>
+        <div class="kpi">
+            <div class="label" title="Nog niet verkochte gear in bezit, gewaardeerd tegen kostprijs (craft = ingrediënten, koop = aankoopprijs).">Bezit (kostprijs)</div>
+            <div class="value neu" id="eq-held" style="font-size:1.1rem">—</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Bezit (niet verkocht, epic+) <span class="meta" id="held-total"></span></h2>
+        <p class="meta" style="margin-bottom:10px">Je gear van <strong>epic en hoger</strong> (rare en lager is niet relevant), gegroepeerd op rarity → type → stats. De aantallen zijn een schatting (kan overschat zijn door stats-mismatch). <strong>Corrigeer ze naar je werkelijke voorraad</strong> en sla op — die telling overschrijft de schatting.</p>
+        <div id="held-warn" class="meta" style="margin-bottom:10px;color:#fbbf24"></div>
+        <div id="held-tree">Laden…</div>
+        <div style="margin-top:12px">
+            <button class="sync-btn" id="held-save-btn" type="button">Telling opslaan</button>
+            <span id="held-status" class="sync-status" style="margin-left:10px"></span>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Craft-winst (epic en hoger) <span class="meta" id="eq-period-label"></span> <span class="meta" id="eq-note"></span></h2>
+        <p class="meta" style="margin-bottom:10px">Gerealiseerd op gecrafte gear die verkocht is. Kostbasis = theoretische receptkost (recept × marktprijs scraps/steel). Gematcht op type + stats; verkopen zonder kostbasis staan apart als "extern".</p>
+        <table id="eq-table">
+            <thead>
+                <tr>
+                    <th>Type</th>
+                    <th>Rarity</th>
+                    <th class="right">Craft-winst</th>
+                    <th class="right">Flip-winst</th>
+                    <th class="right">Totaal</th>
+                    <th class="right">Verkocht</th>
+                    <th class="right">Extern</th>
+                    <th class="right">Bezit</th>
+                    <th class="right">Bezit-waarde</th>
+                </tr>
+            </thead>
+            <tbody id="eq-body">
+                <tr><td colspan="9" class="empty-cell">Laden…</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Breken &amp; dismantle <span class="meta" id="dismantle-note"></span></h2>
+        <p class="meta" style="margin-bottom:10px">Gear die je dismantle't levert scraps op, en die opbrengst <strong>schaalt met de durability</strong>: een in gevecht <strong>gebroken</strong> item (state 0) geeft maar ±⅓ terug, de rest is verlies. Hieronder per rarity wat je terugkreeg vs. wat haalbaar was bij volle durability.</p>
+        <div class="kpi-row kpi-row--small" style="margin-bottom:14px">
+            <div class="kpi">
+                <div class="label" title="Aantal gedismantelde items in de periode.">Gedismantled</div>
+                <div class="value neu" id="dis-n" style="font-size:1.2rem">—</div>
+            </div>
+            <div class="kpi">
+                <div class="label" title="Items die in gevecht stuk gingen (state 0) en daardoor maar ±⅓ scraps opleverden.">Gebroken (state 0)</div>
+                <div class="value neg" id="dis-broken" style="font-size:1.2rem">—</div>
+            </div>
+            <div class="kpi">
+                <div class="label" title="Scraps die je terugkreeg t.o.v. wat haalbaar was bij volle durability.">Recovery</div>
+                <div class="value neu" id="dis-recov" style="font-size:1.2rem">—</div>
+            </div>
+            <div class="kpi kpi--accent">
+                <div class="label" title="Scraps verloren door breken × marktprijs scraps. Dit had je extra gehad bij dismantle op volle durability.">Verloren waarde</div>
+                <div class="value neg" id="dis-lost-val" style="font-size:1.2rem">—</div>
+            </div>
+        </div>
+        <table id="dismantle-table">
+            <thead>
+                <tr>
+                    <th>Rarity</th>
+                    <th class="right">Aantal</th>
+                    <th class="right">Gebroken</th>
+                    <th class="right">Gem. state</th>
+                    <th class="right">Scraps terug</th>
+                    <th class="right">Recovery</th>
+                    <th class="right">Verloren scraps</th>
+                    <th class="right">Verloren €</th>
+                </tr>
+            </thead>
+            <tbody id="dismantle-body">
+                <tr><td colspan="8" class="empty-cell">Laden…</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Craft-recepten <span class="meta" id="eq-tax-note"></span></h2>
+        <p class="meta" style="margin-bottom:10px">Scraps zijn gelijk; bij een <strong>gerichte</strong> craft (je kiest het type) verdubbelt het staal t.o.v. een <strong>random</strong> craft. Kostprijs op basis van huidige marktprijzen.</p>
+        <table id="recipe-table">
+            <thead>
+                <tr>
+                    <th>Rarity</th>
+                    <th class="right">Scraps</th>
+                    <th class="right">Staal (random)</th>
+                    <th class="right">Staal (gericht)</th>
+                    <th class="right">Kostprijs random</th>
+                    <th class="right">Kostprijs gericht</th>
+                </tr>
+            </thead>
+            <tbody id="recipe-body">
+                <tr><td colspan="6" class="empty-cell">Laden…</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Productie-rendement <span class="meta" id="roi-note"></span></h2>
+        <p class="meta" style="margin-bottom:10px">Wat levert elk product op per <strong>productiepunt</strong> (PP — de schaarse resource), op basis van huidige marktprijzen. Winst is excl. arbeid (PP heeft geen €-prijs). "Verwerken?" = loont het om de grondstof te verwerken i.p.v. direct te verkopen.</p>
+        <table id="roi-table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th class="right">PP/stuk</th>
+                    <th class="right">Marktprijs</th>
+                    <th class="right">Inputkosten</th>
+                    <th class="right">Marge/stuk</th>
+                    <th class="right">Marge%</th>
+                    <th class="right">Winst/PP</th>
+                    <th class="right">Verwerken?</th>
+                </tr>
+            </thead>
+            <tbody id="roi-body">
+                <tr><td colspan="8" class="empty-cell">Laden…</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- ===== TAB: VOORRAADTELLING ===== -->
+<div id="tab-inventory" class="tab-panel">
+
+    <!-- Inkoopvoorraad-reconciliatie (telling) -->
+    <div class="card">
+        <h2>Voorraadtelling — inkoopvoorraad reconciliëren <span class="meta" id="count-status"></span></h2>
+        <p class="meta" style="margin-bottom:10px">
+            De inkoopvoorraad kan te hoog staan voor grondstoffen die je fabrieken verbruiken (de API levert die historische consumptie niet). Tel je <strong>werkelijke</strong> voorraad en sla op: de buy-lots worden teruggebracht tot deze aantallen, en vanaf nu houdt de tool het bij. Eén regel per item: <code>itemcode aantal</code>.
+        </p>
+        <div style="margin-bottom:10px">
+            <button class="btn-secondary" id="count-prefill-btn" type="button">Vul met huidige inkoopvoorraad</button>
+        </div>
+        <form id="count-form" style="display:grid;gap:10px;max-width:420px">
+            <textarea id="count-items" rows="8" placeholder="iron 3000&#10;steel 489&#10;limestone 640" class="form-input" style="font-family:monospace"></textarea>
+            <button class="sync-btn" type="submit">Telling opslaan</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <details>
+            <summary style="cursor:pointer;color:#94a3b8;font-size:.875rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em">
+                Orders handmatig invoeren
+            </summary>
+            <p class="meta" style="margin-top:14px">
+                Eén order per regel: <code>side item qty prijs</code> (side = buy of sell).
+                Dit vervangt de volledige handmatige set; auto-gesyncte orders blijven staan.
+            </p>
+            <form id="manual-orders-form" style="display:grid;gap:10px;max-width:460px;margin-top:10px">
+                <textarea id="manual-orders-input" rows="6"
+                    placeholder="buy scrap 4000 0.200&#10;buy livestock 100 1.450&#10;sell lead 2500 0.081&#10;sell case1 31 3.500"
+                    class="form-input form-textarea"></textarea>
+                <div>
+                    <button type="submit" class="sync-btn">Opslaan</button>
+                    <span id="manual-orders-status" class="sync-status" style="display:inline-block;margin-left:10px"></span>
+                </div>
+            </form>
+        </details>
+    </div>
+
+    <!-- Drift workflow (legacy — minder relevant in het buy-lot model) -->
+    <div class="card" id="drift-card">
+        <h2>Voorraadtelling</h2>
+
+        <!-- Stap 1 -->
+        <div id="drift-step-1">
+            <p class="meta" style="margin-bottom:14px">Vul de werkelijk getelde hoeveelheden in en vergelijk met het systeem.</p>
+            <table id="drift-input-table">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th class="right">Systeem verwacht</th>
+                        <th class="right">Werkelijk geteld</th>
+                    </tr>
+                </thead>
+                <tbody id="drift-input-body">
+                    <tr><td colspan="3" class="empty-cell">Laden…</td></tr>
+                </tbody>
+            </table>
+            <button class="sync-btn" id="drift-compare-btn" style="margin-top:14px">Bereken drift</button>
+        </div>
+
+        <!-- Stap 2 -->
+        <div id="drift-step-2" style="display:none">
+            <p class="meta" id="drift-snapshot-info" style="margin-bottom:14px"></p>
+            <table>
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>Item</th>
+                        <th class="right">Berekend</th>
+                        <th class="right">Geteld</th>
+                        <th class="right">Verschil</th>
+                        <th class="right">Verschil %</th>
+                    </tr>
+                </thead>
+                <tbody id="drift-result-body"></tbody>
+            </table>
+            <div style="margin-top:14px;display:flex;gap:10px">
+                <button class="sync-btn" id="drift-correct-btn">Corrigeer alles met verschil</button>
+                <button class="btn-secondary" id="drift-reset-btn">Nieuwe telling</button>
+            </div>
+        </div>
+
+        <!-- Stap 3 -->
+        <div id="drift-step-3" style="display:none">
+            <p class="meta" id="drift-confirm-msg" style="margin-bottom:14px"></p>
+            <button class="sync-btn" id="drift-again-btn">Nieuwe telling</button>
+        </div>
+    </div>
+
+    <!-- Openingsbalans -->
+    <div class="card">
+        <details>
+            <summary style="cursor:pointer;color:#94a3b8;font-size:.875rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em">
+                Openingsbalans instellen
+            </summary>
+            <form id="snapshot-form" style="display:grid;gap:10px;max-width:420px;margin-top:14px">
+                <div>
+                    <label class="form-label">Kas (optioneel)</label>
+                    <input type="number" id="snap-cash" value="0" step="0.01" class="form-input"/>
+                </div>
+                <div>
+                    <label class="form-label">Items (één per regel: itemCode qty gemKostprijs)</label>
+                    <textarea id="snap-items" rows="5" placeholder="steel 500 8.50&#10;iron 200 4.00"
+                        class="form-input form-textarea"></textarea>
+                </div>
+                <div>
+                    <button type="submit" class="sync-btn">Opslaan</button>
+                    <span id="snap-status" class="sync-status" style="display:inline-block;margin-left:10px"></span>
+                </div>
+            </form>
+        </details>
+    </div>
+
+</div>
+
+<div class="footer">
+    <span id="last-sync" class="meta"></span>
+    &nbsp;·&nbsp;
+    <a href="/api/export/trades.csv" class="meta export-link">⬇ trades.csv</a>
+    &nbsp;·&nbsp;
+    <a href="/api/export/positions.csv" class="meta export-link">⬇ posities.csv</a>
+    &nbsp;·&nbsp;
+    <span class="meta">v3.2 — commodity, equipment/crafting, productie, ROI &amp; orders</span>
+</div>
+
+<script src="/static/js/dashboard.js"></script>
+</body>
+</html>

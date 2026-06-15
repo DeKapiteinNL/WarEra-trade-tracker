@@ -1,0 +1,291 @@
+import sqlite3
+import sys
+import os
+from contextlib import contextmanager
+
+# Voeg de backend-map toe aan het pad zodat Python config.py kan vinden
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+
+from config import DATABASE_PATH
+
+
+def get_connection() -> sqlite3.Connection:
+    conn = sqlite3.connect(DATABASE_PATH)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+
+@contextmanager
+def get_db():
+    conn = get_connection()
+    try:
+        yield conn
+    finally:
+        conn.close()
+
+
+def init_db():
+    """Maakt alle tabellen aan als ze nog niet bestaan."""
+    with get_db() as conn:
+        cursor = conn.cursor()
+
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS inventory_snapshot (
+                id          INTEGER PRIMARY KEY AUTOINCREMENT,
+                timestamp   TEXT    NOT NULL,
+                cash        REAL    NOT NULL DEFAULT 0,
+                notes       TEXT
+            )
+        """)
+
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS snapshot_items (
+                id              INTEGER PRIMARY KEY AUTOINCREMENT,
+                snapshot_id     INTEGER NOT NULL REFERENCES inventory_snapshot(id),
+                item_code       TEXT    NOT NULL,
+                qty             REAL    NOT NULL,
+                open_avg_cost   REAL    NOT NULL DEFAULT 0
+            )
+        """)
+
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS trades (
+                id              TEXT    PRIMARY KEY,
+                timestamp       TEXT    NOT NULL,
+                side            TEXT    NOT NULL,
+                item_code       TEXT    NOT NULL,
+                qty             REAL    NOT NULL,
+                price_per_unit  REAL    NOT NULL,
+                total           REAL    NOT NULL,
+                fee             REAL    DEFAULT 0,
+                realized_pnl    REAL    DEFAULT NULL,
+                raw_json        TEXT
+            )
+        """)
+
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS positions (
+                item_code       TEXT    PRIMARY KEY,
+                qty             REAL    NOT NULL DEFAULT 0,
+                avg_cost        REAL    NOT NULL DEFAULT 0,
+                realized_pnl    REAL    NOT NULL DEFAULT 0,
+                last_updated    TEXT    NOT NULL
+            )
+        """)
+
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS pnl_history (
+                date              TEXT    NOT NULL,
+                item_code         TEXT    NOT NULL,
+                realized_pnl      REAL    NOT NULL DEFAULT 0,
+                cumulative_pnl    REAL    NOT NULL DEFAULT 0,
+                snapshot_taken_at TEXT    NOT NULL,
+                PRIMARY KEY (date, item_code)
+            )
+        """)
+
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS market_prices (
+                item_code   TEXT    PRIMARY KEY,
+                price       REAL    NOT NULL,
+                fetched_at  TEXT    NOT NULL
+            )
+        """)
+
+        # Craft-events: groepeert ingredient-transacties per gecraftet item
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS craft_events (
+                item_id         TEXT    PRIMARY KEY,   -- item._id van het gecraftte item
+                item_code       TEXT    NOT NULL,       -- equipment type (bv. "pants4")
+                crafted_at      TEXT    NOT NULL,
+                ingredient_cost REAL    NOT NULL DEFAULT 0,
+                stats           TEXT                    -- JSON van item.skills, voor (code+stats)-matching
+            )
+        """)
+
+        # Equipment trades: kopen/verkopen van equipment via itemMarket
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS equipment_trades (
+                id          TEXT    PRIMARY KEY,
+                timestamp   TEXT    NOT NULL,
+                side        TEXT    NOT NULL,       -- 'buy', 'sell' of 'dismantle'
+                item_code   TEXT    NOT NULL,       -- equipment type
+                item_id     TEXT,                   -- specifiek item._id
+                qty         REAL    NOT NULL,
+                total       REAL    NOT NULL,       -- bruto bedrag (sell/buy); dismantle = 0
+                stats       TEXT,                   -- JSON van item.skills, voor (code+stats)-matching
+                state       INTEGER,                -- durability 0..maxState bij de transactie
+                max_state   INTEGER,                -- maxState (meestal 100)
+                raw_json    TEXT
+            )
+        """)
+
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS open_orders (
+                id          TEXT    PRIMARY KEY,
+                item_code   TEXT    NOT NULL,
+                side        TEXT    NOT NULL,
+                qty         REAL    NOT NULL,
+                price       REAL    NOT NULL,
+                placed_at   TEXT    NOT NULL,
+                synced_at   TEXT    NOT NULL,
+                source      TEXT    NOT NULL DEFAULT 'api'
+            )
+        """)
+
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS drift_inventory (
+                item_code   TEXT    PRIMARY KEY,
+                actual_qty  REAL    NOT NULL,
+                counted_at  TEXT    NOT NULL
+            )
+        """)
+
+        # Inventaris-telling: eenmalige (of periodieke) werkelijke voorraadtelling om
+        # de buy-lot inkoopvoorraad te reconciliëren. Nodig omdat de API historische
+        # fabrieksconsumptie van grondstoffen niet levert → buy-lots stapelen anders op.
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS inventory_count (
+                item_code   TEXT    PRIMARY KEY,
+                actual_qty  REAL    NOT NULL,
+                counted_at  TEXT    NOT NULL
+            )
+        """)
+
+        # Gear-telling: werkelijke getelde equipment per (code, stats) om de
+        # bezit-boom te corrigeren (de code+stats-FIFO overschat bezit door
+        # stats-mismatch). De getelde waarde overschrijft de engine-schatting.
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS gear_count (
+                code        TEXT    NOT NULL,
+                stats       TEXT    NOT NULL DEFAULT '',
+                actual_qty  REAL    NOT NULL,
+                counted_at  TEXT    NOT NULL,
+                PRIMARY KEY (code, stats)
+            )
+        """)
+
+        # Sync-log: uitkomst van elke sync-poging (handmatig + autosync) voor de
+        # status-badge en betrouwbaarheidsinzicht bij de wisselvallige API.
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS sync_log (
+                id          INTEGER PRIMARY KEY AUTOINCREMENT,
+                ran_at      TEXT    NOT NULL,
+                ok          INTEGER NOT NULL,       -- 1 = transactie-fetch geslaagd
+                duration_ms INTEGER NOT NULL DEFAULT 0,
+                trades_saved     INTEGER NOT NULL DEFAULT 0,
+                orders_found     INTEGER NOT NULL DEFAULT 0,
+                errors      TEXT,                   -- JSON: {stap: bericht} (leeg = geen)
+                source      TEXT    NOT NULL DEFAULT 'manual'   -- 'manual' of 'auto'
+            )
+        """)
+
+        conn.commit()
+        print("Database klaar.")
+
+
+def migrate_db():
+    """Voert eenmalige schema-migraties uit op bestaande databases."""
+    with get_db() as conn:
+        cur = conn.cursor()
+
+        # Migratie 1: pnl_history cumulative_pnl kolom
+        cur.execute("PRAGMA table_info(pnl_history)")
+        pnl_cols = {row["name"] for row in cur.fetchall()}
+        if "cumulative_pnl" not in pnl_cols:
+            cur.execute(
+                "ALTER TABLE pnl_history ADD COLUMN cumulative_pnl REAL NOT NULL DEFAULT 0"
+            )
+            cur.execute("UPDATE pnl_history SET cumulative_pnl = realized_pnl")
+            cur.execute("""
+                UPDATE pnl_history
+                SET realized_pnl = cumulative_pnl - COALESCE(
+                    (
+                        SELECT h2.cumulative_pnl
+                        FROM pnl_history h2
+                        WHERE h2.item_code = pnl_history.item_code
+                          AND h2.date < pnl_history.date
+                        ORDER BY h2.date DESC
+                        LIMIT 1
+                    ),
+                    0.0
+                )
+            """)
+            conn.commit()
+            print("Migratie pnl_history -> dagelijkse delta voltooid.")
+
+        # Migratie 2: trades.realized_pnl kolom
+        cur.execute("PRAGMA table_info(trades)")
+        trade_cols = {row["name"] for row in cur.fetchall()}
+        if "realized_pnl" not in trade_cols:
+            cur.execute("ALTER TABLE trades ADD COLUMN realized_pnl REAL DEFAULT NULL")
+            conn.commit()
+            print("Migratie trades -> realized_pnl kolom toegevoegd.")
+
+        # Migratie 3: drift_inventory tabel
+        cur.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='drift_inventory'")
+        if not cur.fetchone():
+            cur.execute("""
+                CREATE TABLE drift_inventory (
+                    item_code   TEXT    PRIMARY KEY,
+                    actual_qty  REAL    NOT NULL,
+                    counted_at  TEXT    NOT NULL
+                )
+            """)
+            conn.commit()
+            print("Migratie drift_inventory tabel aangemaakt.")
+
+        # Migratie 4: open_orders.source kolom (handmatige vs auto-orders)
+        cur.execute("PRAGMA table_info(open_orders)")
+        order_cols = {row["name"] for row in cur.fetchall()}
+        if order_cols and "source" not in order_cols:
+            cur.execute(
+                "ALTER TABLE open_orders ADD COLUMN source TEXT NOT NULL DEFAULT 'api'"
+            )
+            conn.commit()
+            print("Migratie open_orders -> source kolom toegevoegd.")
+
+        # Migratie 5: craft_events.stats kolom (voor code+stats-matching van verkochte gear)
+        cur.execute("PRAGMA table_info(craft_events)")
+        ce_cols = {row["name"] for row in cur.fetchall()}
+        if ce_cols and "stats" not in ce_cols:
+            cur.execute("ALTER TABLE craft_events ADD COLUMN stats TEXT")
+            conn.commit()
+            print("Migratie craft_events -> stats kolom toegevoegd.")
+
+        # Migratie 6: equipment_trades.stats kolom
+        cur.execute("PRAGMA table_info(equipment_trades)")
+        et_cols = {row["name"] for row in cur.fetchall()}
+        if et_cols and "stats" not in et_cols:
+            cur.execute("ALTER TABLE equipment_trades ADD COLUMN stats TEXT")
+            conn.commit()
+            print("Migratie equipment_trades -> stats kolom toegevoegd.")
+
+        # Migratie 7: equipment_trades.state/max_state (durability) — voor het
+        # breken-/dismantle-overzicht (scraps-recovery schaalt met state).
+        cur.execute("PRAGMA table_info(equipment_trades)")
+        et_cols = {row["name"] for row in cur.fetchall()}
+        if et_cols and "state" not in et_cols:
+            import json as _json
+            cur.execute("ALTER TABLE equipment_trades ADD COLUMN state INTEGER")
+            cur.execute("ALTER TABLE equipment_trades ADD COLUMN max_state INTEGER")
+            # Backfill uit raw_json voor bestaande rijen
+            cur.execute("SELECT id, raw_json FROM equipment_trades WHERE raw_json IS NOT NULL")
+            updates = []
+            for row in cur.fetchall():
+                try:
+                    item = (_json.loads(row["raw_json"]) or {}).get("item", {}) or {}
+                except (ValueError, TypeError):
+                    continue
+                if "state" in item or "maxState" in item:
+                    updates.append((item.get("state"), item.get("maxState"), row["id"]))
+            if updates:
+                cur.executemany(
+                    "UPDATE equipment_trades SET state = ?, max_state = ? WHERE id = ?", updates
+                )
+            conn.commit()
+            print(f"Migratie equipment_trades -> state/max_state toegevoegd ({len(updates)} backfilled).")
+
+
+if __name__ == "__main__":
+    init_db()
