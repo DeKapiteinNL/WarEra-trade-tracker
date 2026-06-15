@@ -8,8 +8,113 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from config import DATABASE_PATH
 
+# Op Vercel (serverless) is er geen blijvende schijf, dus draait de database op
+# Turso (libSQL = SQLite in de cloud). Lokaal blijft het gewone sqlite3-bestand.
+# Schakelt automatisch om zodra TURSO_DATABASE_URL gezet is.
+TURSO_URL = os.getenv("TURSO_DATABASE_URL")
+TURSO_TOKEN = os.getenv("TURSO_AUTH_TOKEN")
+USE_TURSO = bool(TURSO_URL)
 
-def get_connection() -> sqlite3.Connection:
+
+class _Row:
+    """sqlite3.Row-achtige rij: ondersteunt r[0], r['col'], dict(r) en iteratie."""
+    __slots__ = ("_cols", "_vals")
+
+    def __init__(self, cols, vals):
+        self._cols = cols
+        self._vals = vals
+
+    def __getitem__(self, key):
+        if isinstance(key, int):
+            return self._vals[key]
+        return self._vals[self._cols.index(key)]
+
+    def keys(self):
+        return list(self._cols)
+
+    def __iter__(self):
+        return iter(self._vals)
+
+    def __len__(self):
+        return len(self._vals)
+
+
+class _TursoCursor:
+    """Minimale sqlite3-cursor bovenop libsql-client (positionele ? params)."""
+
+    def __init__(self, client):
+        self._client = client
+        self._rows: list = []
+        self._i = 0
+        self.rowcount = -1
+        self.lastrowid = None
+
+    @staticmethod
+    def _params(params):
+        return list(params) if params else []
+
+    def execute(self, sql, params=None):
+        rs = self._client.execute(sql, self._params(params))
+        cols = rs.columns
+        self._rows = [_Row(cols, tuple(r)) for r in rs.rows]
+        self._i = 0
+        self.rowcount = rs.rows_affected
+        self.lastrowid = rs.last_insert_rowid
+        return self
+
+    def executemany(self, sql, seq_of_params):
+        stmts = [(sql, self._params(p)) for p in seq_of_params]
+        if stmts:
+            self._client.batch(stmts)
+        self._rows = []
+        self._i = 0
+        return self
+
+    def fetchone(self):
+        if self._i < len(self._rows):
+            row = self._rows[self._i]
+            self._i += 1
+            return row
+        return None
+
+    def fetchall(self):
+        rest = self._rows[self._i:]
+        self._i = len(self._rows)
+        return rest
+
+
+class _TursoConnection:
+    """
+    sqlite3.Connection-achtige wrapper. libsql-client commit per statement
+    automatisch, dus commit() is hier een no-op. Voldoende voor deze 1-gebruiker-app.
+    """
+
+    def __init__(self, client):
+        self._client = client
+
+    def cursor(self):
+        return _TursoCursor(self._client)
+
+    def execute(self, sql, params=None):
+        return _TursoCursor(self._client).execute(sql, params)
+
+    def executemany(self, sql, seq_of_params):
+        cur = _TursoCursor(self._client)
+        cur.executemany(sql, seq_of_params)
+        return cur
+
+    def commit(self):
+        pass
+
+    def close(self):
+        self._client.close()
+
+
+def get_connection():
+    if USE_TURSO:
+        import libsql_client
+        client = libsql_client.create_client_sync(url=TURSO_URL, auth_token=TURSO_TOKEN)
+        return _TursoConnection(client)
     conn = sqlite3.connect(DATABASE_PATH)
     conn.row_factory = sqlite3.Row
     return conn

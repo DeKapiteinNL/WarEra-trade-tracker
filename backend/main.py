@@ -65,6 +65,9 @@ def _seed_db_if_needed():
     NIETS — live data op het volume wordt nooit overschreven door een nieuwe deploy.
     """
     from config import DATABASE_PATH
+    from db.database import USE_TURSO
+    if USE_TURSO:
+        return   # cloud-DB (Turso): geen lokaal bestand om te seeden
     seed = os.path.join(os.path.dirname(os.path.abspath(__file__)), "seed", "warera_seed.db")
     if DATABASE_PATH and not os.path.exists(DATABASE_PATH) and os.path.exists(seed):
         target_dir = os.path.dirname(DATABASE_PATH)
@@ -74,14 +77,22 @@ def _seed_db_if_needed():
         print(f"[SEED] Lege database geseed vanaf {seed} -> {DATABASE_PATH}")
 
 
+# Op serverless (Vercel) kan er geen continue achtergrondlus draaien; daar verzorgt
+# een Vercel Cron-job de sync (zie /api/cron/sync). Lokaal/Railway blijft de lus aan.
+_AUTOSYNC_DISABLED = bool(os.getenv("VERCEL") or os.getenv("DISABLE_AUTOSYNC"))
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     _seed_db_if_needed()
     init_db()
     migrate_db()
-    task = asyncio.create_task(_autosync_loop())
+    task = None
+    if not _AUTOSYNC_DISABLED:
+        task = asyncio.create_task(_autosync_loop())
     yield
-    task.cancel()
+    if task:
+        task.cancel()
 
 
 app = FastAPI(title="WarEra Trade Tracker", lifespan=lifespan)

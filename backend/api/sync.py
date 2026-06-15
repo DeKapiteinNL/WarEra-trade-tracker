@@ -1,6 +1,7 @@
 import json
+import os
 import time
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel
 from typing import Optional
 from datetime import datetime, timezone
@@ -186,6 +187,30 @@ def trigger_sync():
         orders_found=r["orders_found"],
         message=msg,
     )
+
+
+@router.get("/cron")
+def cron_sync(request: Request):
+    """
+    Door Vercel Cron aangeroepen sync (serverless heeft geen achtergrondlus).
+    Beveiligd met CRON_SECRET: Vercel stuurt automatisch
+    `Authorization: Bearer $CRON_SECRET` mee zodra die env-var gezet is.
+    Dit pad is uitgezonderd van de login-beveiliging, dus de secret-check is hier
+    de enige bescherming.
+    """
+    secret = os.getenv("CRON_SECRET")
+    if secret:
+        if request.headers.get("authorization", "") != f"Bearer {secret}":
+            raise HTTPException(status_code=403, detail="Ongeldige cron-secret.")
+    if not WARERA_API_KEY:
+        raise HTTPException(status_code=503, detail="Geen WARERA_API_KEY geconfigureerd.")
+    r = run_sync("cron")
+    return {
+        "fetch_ok": r["fetch_ok"],
+        "trades_saved": r["trades_saved"],
+        "orders_found": r["orders_found"],
+        "errors": list(r["errors"].keys()),
+    }
 
 
 class SyncStatus(BaseModel):

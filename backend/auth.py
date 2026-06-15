@@ -20,8 +20,9 @@ _MAX_AGE = 30 * 24 * 3600           # 30 dagen
 _SECURE = os.getenv("COOKIE_INSECURE") != "1"   # https-only cookie, tenzij lokaal getest
 _serializer = URLSafeTimedSerializer(_SECRET, salt="wt-auth")
 
-# Paden die ook zonder login bereikbaar zijn.
-_PUBLIC = ("/login", "/static", "/health", "/favicon")
+# Paden die ook zonder login bereikbaar zijn. /api/sync/cron is beveiligd met
+# CRON_SECRET (zie api/sync.py), niet met de login-cookie.
+_PUBLIC = ("/login", "/static", "/health", "/favicon", "/api/sync/cron")
 
 auth_router = APIRouter()
 

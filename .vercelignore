@@ -1,0 +1,14 @@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.claude/
+.vscode/
+tests/
+sample_data/
+*.db
+backend/seed/
+Dockerfile
+.dockerignore
+*.md
+.env

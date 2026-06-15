@@ -1,79 +1,99 @@
-# Online zetten (Railway) — stap voor stap
+# Online zetten op Vercel (gratis) — stap voor stap
 
-Doel: de tracker draait 24/7 in de cloud, bereikbaar op je telefoon en op werk via
-een gewone weblink met wachtwoord. Toekomstige updates gaan **automatisch**: zodra
-de code naar GitHub gaat, zet Railway het vanzelf live.
+De tracker draait op **Vercel** (serverless) met de database op **Turso** (gratis
+SQLite-in-de-cloud). Bereikbaar op je telefoon en op werk via een weblink met
+wachtwoord. Updates gaan **automatisch**: code naar GitHub pushen → Vercel zet het
+vanzelf live.
 
-Je hoeft dit **één keer** te doen (~10 minuten). Daarna nooit meer.
+Eénmalig instellen (~15 min). Daarna nooit meer.
+
+> Waarom Turso? Vercel-functies hebben geen blijvende schijf, dus een lokaal
+> SQLite-bestand zou telkens verdwijnen. Turso ís SQLite, maar in de cloud — al je
+> data en logica werken ongewijzigd (getest).
 
 ---
 
 ## Wat al voor je geregeld is
-- `Dockerfile` + `.dockerignore` — Railway bouwt hiermee de app.
-- Login met wachtwoord (`backend/auth.py`) — actief zodra `APP_PASSWORD` gezet is.
-- Je huidige data zit in `backend/seed/warera_seed.db` en wordt **automatisch ingeladen
-  bij de allereerste start** op het lege cloud-volume. Geen handmatige upload nodig.
-  (Bij latere deploys wordt je live data nooit overschreven.)
+- `vercel.json` + `api/index.py` — Vercel draait hiermee de app als één functie.
+- `backend/db/database.py` schakelt automatisch naar Turso zodra `TURSO_DATABASE_URL` gezet is (lokaal blijft het gewone SQLite-bestand).
+- Login met wachtwoord (`APP_PASSWORD`).
+- Auto-sync via **Vercel Cron** (elk uur) op `/api/sync/cron`, beveiligd met `CRON_SECRET`. De handmatige sync-knop werkt altijd.
 
 ---
 
-## Stap 1 — Zet de code op GitHub (privé!)
-> ⚠️ Maak de repo **private**: hij bevat je trading-data (de seed-database).
+## Stap 1 — Code op GitHub (privé!)
+> ⚠️ Houd de repo **private**.
 
-De map is lokaal al een git-repo met een eerste commit. Je hoeft alleen een lege
-GitHub-repo te maken en te pushen:
-
-1. Ga naar https://github.com/new → naam bv. `warera-trade-tracker` → **Private** → *Create*.
-2. In een terminal in de projectmap (`C:\warera-trade-tracker`):
-   ```bash
-   git branch -M main
-   git remote add origin https://github.com/<jouw-gebruikersnaam>/warera-trade-tracker.git
-   git push -u origin main
-   ```
-   (GitHub vraagt om in te loggen; gebruik evt. de GitHub Desktop-app als dat makkelijker is.)
-
-## Stap 2 — Railway-project maken
-1. Ga naar https://railway.app → *Login with GitHub*.
-2. *New Project* → *Deploy from GitHub repo* → kies je `warera-trade-tracker` repo.
-3. Railway ziet de `Dockerfile` en begint te bouwen. Laat 'm even bouwen.
-
-## Stap 3 — Volume toevoegen (database blijft bewaard)
-1. Open de service → tab **Variables/Settings** → **Volumes** → *New Volume*.
-2. Mount path: `/data`
-   (Hierdoor overleeft je database elke nieuwe deploy.)
-
-## Stap 4 — Variabelen instellen
-Service → **Variables** → voeg toe (Raw editor is het snelst):
+In een terminal in de projectmap:
+```bash
+git remote add origin https://github.com/<jouw-gebruiker>/<repo>.git
+git push -u origin main
 ```
-WARERA_API_KEY=<jouw echte API-key>
-APP_PASSWORD=<wachtwoord dat je wilt gebruiken om in te loggen>
-SESSION_SECRET=<lange willekeurige string>
-DATABASE_PATH=/data/warera.db
+
+## Stap 2 — Turso-database aanmaken (met je huidige data erin)
+Turso-CLI installeren en inloggen (in WSL/Ubuntu het makkelijkst):
+```bash
+curl -sSfL https://get.tur.so/install.sh | bash
+turso auth signup        # of: turso auth login
 ```
-- `SESSION_SECRET` — een lange willekeurige string (Claude geeft je er een in de chat, of genereer zelf).
-- (Optioneel) `EQUIPMENT_MARKET_TAX_RATE`, `WARERA_FEE_RATE`, enz. — alleen als je wilt afwijken.
+Database maken **vanuit je bestaande bestand** (dan zit al je data er meteen in):
+```bash
+cd /mnt/c/warera-trade-tracker
+turso db create warera --from-file warera.db
+```
+Daarna de twee waarden ophalen die Vercel nodig heeft:
+```bash
+turso db show warera --url            # -> libsql://warera-xxxx.turso.io
+turso db tokens create warera         # -> lange token-string
+```
+Bewaar deze twee even.
 
-Na het opslaan herstart Railway de service automatisch.
+## Stap 3 — Vercel-project maken
+1. Ga naar https://vercel.com → *Log in with GitHub*.
+2. *Add New… → Project* → kies je repo → **Import**.
+3. Laat de build-instellingen staan (de `vercel.json` regelt alles) → **Deploy**.
+   (De eerste deploy kan nog "falen" omdat de variabelen ontbreken — dat zetten we nu.)
 
-## Stap 5 — Publieke link aanzetten
-1. Service → **Settings** → **Networking** → *Generate Domain*.
-2. Je krijgt een link als `https://warera-trade-tracker-production.up.railway.app`.
-3. Open 'm → je krijgt het inlogscherm → vul `APP_PASSWORD` in. Klaar! 🎉
-   Bewaar de link op je telefoon (toevoegen aan beginscherm = app-gevoel).
+## Stap 4 — Omgevingsvariabelen instellen
+Project → **Settings → Environment Variables** → voeg toe:
+```
+WARERA_API_KEY        = <jouw echte API-key>
+APP_PASSWORD          = <wachtwoord om in te loggen>
+SESSION_SECRET        = <lange willekeurige string>
+TURSO_DATABASE_URL    = libsql://warera-xxxx.turso.io   (uit stap 2)
+TURSO_AUTH_TOKEN      = <token uit stap 2>
+CRON_SECRET           = <lange willekeurige string>
+```
+Daarna: **Deployments → … → Redeploy** (zodat de variabelen meegenomen worden).
+
+## Stap 5 — Openen
+1. Open de Vercel-URL (`https://<project>.vercel.app`).
+2. Inlogscherm → vul `APP_PASSWORD` in. Klaar! 🎉
+   Zet de link op je telefoon-beginscherm voor een app-gevoel.
 
 ---
 
 ## Updates in de toekomst (automatisch)
-Er hoeft niks handmatig. Als de code wijzigt en naar GitHub gepusht wordt
-(`git push`), bouwt en deployt Railway het **vanzelf**. Je data op het volume
-blijft staan; databasewijzigingen (migraties) draaien automatisch bij het opstarten.
+Niks handmatig: zodra code naar GitHub gepusht wordt, bouwt en deployt Vercel het
+vanzelf. Je data op Turso blijft staan.
+
+## Automatische sync
+- `vercel.json` draait de cron elk uur (`0 * * * *`). Op het **gratis Hobby-plan**
+  kan Vercel cron minder vaak uitvoeren dan ingesteld — als dat te trager is dan je
+  wilt, twee opties:
+  1. Gebruik een gratis externe cron (bijv. **cron-job.org**) die elk gewenst
+     interval een GET doet naar
+     `https://<project>.vercel.app/api/sync/cron`
+     met header `Authorization: Bearer <CRON_SECRET>`.
+  2. Of druk gewoon op de **sync-knop** in de app wanneer je wilt verversen.
 
 ## Kosten
-Kleinste machine + 1 GB volume ≈ **€2-4 / maand** (afhankelijk van gebruik).
-Railway rekent op gebruik; voor dit kleine appje blijft het laag.
+Vercel Hobby + Turso gratis-tier = **€0** voor dit gebruik.
 
 ## Handig om te weten
-- **Wachtwoord vergeten/wijzigen?** Pas `APP_PASSWORD` aan bij de Variables → service herstart → nieuw wachtwoord geldt.
-- **Uitloggen** kan via `/logout`.
-- **Verhuizen naar een andere host** (Fly.io, eigen server) kan zonder herschrijven: dezelfde `Dockerfile` werkt overal. Neem dan het `warera.db`-bestand van het volume mee.
-- **Lokaal blijven draaien** werkt nog precies als vroeger: zonder `APP_PASSWORD` is er geen login.
+- **Wachtwoord wijzigen?** Pas `APP_PASSWORD` aan bij de env-vars → Redeploy.
+- **Uitloggen** via `/logout`.
+- **Lokaal draaien** werkt nog precies als vroeger: zonder `TURSO_DATABASE_URL`
+  gebruikt de app je lokale `warera.db`, en zonder `APP_PASSWORD` is er geen login.
+- **Alternatief (Railway):** de meegeleverde `Dockerfile` werkt ook op Railway/Fly
+  als je ooit liever een altijd-aan server met lokale SQLite wilt. Zie git-historie.
